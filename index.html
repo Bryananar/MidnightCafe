@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Midnight Café - Home</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen font-sans selection:bg-amber-400 selection:text-black flex flex-col justify-between relative overflow-x-hidden">
+
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+  <header class="bg-zinc-950/40 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-900/80 w-full">
+    <nav class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">☕</span>
+        <h1 class="text-xl font-bold text-amber-400 tracking-tight">
+          Midnight <span class="text-white font-light">Café</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Beranda</a>
+        <a href="explore.html" class="hover:text-amber-400 transition duration-300">Jelajahi</a>
+        <a href="about.html" class="hover:text-amber-400 transition duration-300">Tentang</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center px-6 relative z-10 my-12">
+    <div class="max-w-3xl text-center space-y-8">
+      
+      <span class="inline-block bg-amber-500/10 text-amber-400 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider animate-pulse">
+        ☕ Penjelajahan Kafe Malam Jogja
+      </span>
+
+     <h2 class="text-5xl sm:text-7xl font-black tracking-tight text-white leading-none uppercase">
+        Ngopi & Nugas <br/>
+        <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Sampai Subuh?</span>
+     </h2>
+
+      <p class="text-zinc-500 text-sm sm:text-base max-w-sm mx-auto tracking-wide font-medium">
+        Direktori kafe malam dan ruang produktif 24 jam di Yogyakarta oleh <span class="text-zinc-300 font-bold">Midnight Café</span>.
+      </p>
+
+      <div class="pt-4">
+        <a href="explore.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 px-8 py-3.5 rounded-full font-bold text-sm hover:from-amber-300 hover:to-amber-400 transition duration-300 transform hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(245,158,11,0.2)] group">
+          Jelajahi Kafe Sekarang
+          <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-zinc-950 text-center py-6 border-t border-zinc-900 text-xs text-zinc-600 w-full relative z-10">
+    <p>© 2026 Midnight Café Finder. Tugas UTS Pemrograman Web.</p>
+  </footer>
+
+</body>
+</html>

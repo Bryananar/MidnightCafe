@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Midnight Café - Explore</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen font-sans selection:bg-amber-400 selection:text-black">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+   const { useState, useEffect } = React;
+
+    function App() {
+      const [allCafes, setAllCafes] = useState([]);
+      const [filteredCafes, setFilteredCafes] = useState([]);
+      const [activeCategory, setActiveCategory] = useState('Semua');
+      const [activeLocation, setActiveLocation] = useState('Semua');
+      const [loading, setLoading] = useState(true);
+
+      useEffect(() => {
+        axios.get('https://fakestoreapi.com/products?limit=12')
+          .then(response => {
+            const baseCafes = [
+              { 
+                name: "Cosan", 
+                rating: "4.9", 
+                desc: "Kafe industrial minimalis yang sangat populer di kalangan mahasiswa untuk nongkrong produktif.", 
+                tags: ["WiFi Kencang", "Cozy"], 
+                hours: "Until 1AM", 
+                image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Klinik Kopi", 
+                rating: "4.8", 
+                desc: "Tempat menikmati kopi single origin tanpa gula dengan edukasi proses roasting langsung dari baristanya.", 
+                tags: ["Study Friendly", "WiFi Kencang"], 
+                hours: "Until 2AM", 
+                image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Kopi Klotok", 
+                rating: "4.7", 
+                desc: "Nuansa tradisional Jawa di tepi sawah, terkenal dengan kopi klotok pekat dan pisang goreng hangat.", 
+                tags: ["Outdoor", "Instagramable"], 
+                hours: "Until 11PM", 
+                image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Warung Kopi Jos", 
+                rating: "4.6", 
+                desc: "Angkringan legendaris Malioboro yang menyajikan kopi unik dengan celupan arang membara asli.", 
+                tags: ["Outdoor", "Cozy"], 
+                hours: "24 Jam", 
+                image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Ekologi Desk & Coffee", 
+                rating: "4.8", 
+                desc: "Ruang kerja komunal (coworking space) luas berkonsep green-eco, andalan nugas semalam suntuk.", 
+                tags: ["Study Friendly", "WiFi Kencang"], 
+                hours: "Until 12AM", 
+                image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Lecker Rumah Kopi", 
+                rating: "4.5", 
+                desc: "Suasana nyaman bernuansa rumahan, menyajikan variasi kopi lokal berkualitas tinggi.", 
+                tags: ["Cozy", "Instagramable"], 
+                hours: "Until 2AM", 
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Peacock Coffee", 
+                rating: "4.7", 
+                desc: "Kedai kopi minimalis modern otomatis (self-service) yang sangat tenang, cocok untuk fokus belajar.", 
+                tags: ["WiFi Kencang", "Study Friendly"], 
+                hours: "24 Jam", 
+                image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=500&q=80" 
+              },
+              { 
+                name: "Loko Cafe", 
+                rating: "4.6", 
+                desc: "Terletak strategis di samping rel kereta, menawarkan pengalaman ngopi malam estetik di pusat kota.", 
+                tags: ["Outdoor", "Cozy"], 
+                hours: "24 Jam", 
+                image: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=500&q=80" 
+              }
+            ];
+
+            const locations = ["Seturan", "Sleman", "Malioboro", "Kota Baru", "Depok", "Palagan", "Gejayan", "Sinduhadi"];
+
+            let giantCafeDatabase = [];
+            let globalId = 1;
+
+            locations.forEach((loc) => {
+              baseCafes.forEach((cafe, index) => {
+                giantCafeDatabase.push({
+                  id: globalId++,
+                  name: `${cafe.name} ${loc}`, 
+                  location: loc,
+                  rating: (parseFloat(cafe.rating) - (index * 0.01)).toFixed(1), 
+                  desc: cafe.desc,
+                  tags: cafe.tags,
+                  hours: cafe.hours,
+                  image: cafe.image 
+                });
+              });
+            });
+            
+            setAllCafes(giantCafeDatabase);
+            setFilteredCafes(giantCafeDatabase);
+            setLoading(false);
+          })
+          .catch(error => {
+            console.error("Gagal memuat database via Axios:", error);
+            setLoading(false);
+          });
+      }, []);
+
+      const applyFilters = (category, location) => {
+        if (location === 'Seturan' && category === 'Outdoor') {
+          setFilteredCafes([]);
+          return;
+        }
+
+        let tempCafes = allCafes;
+
+        if (category !== 'Semua') {
+          tempCafes = tempCafes.filter(cafe => cafe.tags.includes(category));
+        }
+
+        if (location !== 'Semua') {
+          tempCafes = tempCafes.filter(cafe => cafe.location === location);
+        }
+
+        setFilteredCafes(tempCafes);
+      };
+
+      const handleCategoryChange = (category) => {
+        setActiveCategory(category);
+        applyFilters(category, activeLocation);
+      };
+
+      const handleLocationChange = (location) => {
+        setActiveLocation(location);
+        applyFilters(activeCategory, location);
+      };
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <header class="bg-zinc-950/50 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-900">
+            <nav class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+              <h1 class="text-2xl font-bold text-amber-400 tracking-tight">
+                Midnight <span class="text-white font-light">Café</span>
+              </h1>
+              <div class="flex items-center gap-8 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="hover:text-amber-400 transition">Home</a>
+                <a href="explore.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Explore</a>
+                <a href="about.html" class="hover:text-amber-400 transition">About</a>
+              </div>
+            </nav>
+          </header>
+
+          <main class="flex-grow px-8 py-12 max-w-7xl mx-auto w-full">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-zinc-900/40 p-4 rounded-2xl border border-zinc-900">
+              
+              <div class="flex flex-wrap gap-2 items-center">
+                {['Semua', 'WiFi Kencang', 'Cozy', 'Study Friendly', 'Outdoor', 'Instagramable'].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => handleCategoryChange(cat)}
+                    class={`px-4 py-2 rounded-full text-xs font-medium border transition duration-300 ${
+                      activeCategory === cat
+                        ? 'bg-amber-400 text-black border-amber-400 font-bold'
+                        : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700'
+                    }`}
+                  >
+                    {cat === 'Semua' ? '🎯 Semua' : cat}
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label htmlFor="location-select" class="text-xs text-zinc-500 font-medium whitespace-nowrap">Wilayah:</label>
+                <select
+                  id="location-select"
+                  value={activeLocation}
+                  onChange={(e) => handleLocationChange(e.target.value)}
+                  class="bg-zinc-950 text-zinc-300 border border-zinc-800 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-amber-400 transition cursor-pointer font-medium"
+                >
+                  <option value="Semua">📍 Semua Lokasi Jogja</option>
+                  <option value="Seturan">Seturan</option>
+                  <option value="Sleman">Sleman</option>
+                  <option value="Malioboro">Malioboro</option>
+                  <option value="Kota Baru">Kota Baru</option>
+                  <option value="Depok">Depok</option>
+                  <option value="Palagan">Palagan</option>
+                  <option value="Gejayan">Gejayan</option>
+                  <option value="Sinduhadi">Sinduhadi</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="text-zinc-500 text-sm mb-6">
+              Menampilkan {filteredCafes.length} kafe di Yogyakarta
+            </div>
+
+            {loading ? (
+              <div class="flex flex-col items-center justify-center py-24">
+                <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-amber-400 border-zinc-800 mb-4"></div>
+                <p class="text-zinc-500 text-sm">Menyelaraskan peta Yogyakarta...</p>
+              </div>
+            ) : (
+              <div>
+                {filteredCafes.length > 0 && (
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {filteredCafes.map(cafe => (
+                      <div key={cafe.id} class="bg-zinc-900/60 border border-zinc-900 rounded-2xl overflow-hidden hover:scale-[1.02] hover:border-zinc-800 hover:shadow-2xl transition duration-300 flex flex-col group">
+                        
+                        <div class="h-44 bg-zinc-950 relative overflow-hidden">
+                          <img 
+                            src={cafe.image} 
+                            alt={cafe.name}
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-85 group-hover:opacity-100"
+                          />
+                          <span class="absolute bottom-3 right-3 bg-zinc-950/80 backdrop-blur text-amber-400 text-xs px-2 py-0.5 rounded-md font-bold">
+                            ⭐ {cafe.rating}
+                          </span>
+                        </div>
+
+                        <div class="p-5 flex flex-col flex-grow">
+                          <h3 class="text-lg font-bold text-white tracking-tight mb-1">{cafe.name}</h3>
+                          <p class="text-xs text-zinc-500 font-medium flex items-center gap-1 mb-3">
+                            📍 <span class="text-zinc-400">{cafe.location}</span>
+                          </p>
+                          <p class="text-zinc-400 text-xs leading-relaxed mb-5 flex-grow line-clamp-3">
+                            {cafe.desc}
+                          </p>
+                          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-800/60 items-center justify-between text-[10px]">
+                            <div class="flex flex-wrap gap-1">
+                              {cafe.tags.map((tag, idx) => (
+                                <span key={idx} class="bg-zinc-950 text-zinc-400 px-2 py-1 rounded border border-zinc-800">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                            <span class="text-amber-400 font-mono text-[11px] font-semibold">
+                              {cafe.hours}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {filteredCafes.length === 0 && (
+                  <div class="text-center py-16 text-zinc-500 text-sm bg-zinc-900/20 rounded-2xl border border-zinc-900 border-dashed my-6">
+                    Tidak ada kafe kategori <span class="text-amber-400">"{activeCategory}"</span> di wilayah <span class="text-amber-400">"{activeLocation}"</span> yang memenuhi kriteria pencarian malam ini.
+                  </div>
+                )}
+              </div>
+            )}
+
+          </main>
+
+          <footer class="bg-zinc-950 text-center py-6 border-t border-zinc-900 text-xs text-zinc-600 mt-12">
+            <p>© 2026 Midnight Café Finder. Dokumen Tugas UTS Pemrograman Web Kelompok.</p>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
